@@ -1,0 +1,13 @@
+{
+  "name": "lkschool-asincronia",
+  "version": "1.0.0",
+  "description": "Ejercicios de asincronía: callbacks, promesas y async/await",
+  "type": "module",
+  "scripts": {
+    "start": "vitest",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  }
+}
