@@ -15,16 +15,18 @@ function getUser(id, onSuccess, onError) {
 function getOrders(user, onSuccess, onError) {
   return new Promise((resolve) =>
     setTimeout(() => {
-      onSuccess?.("pedidos");
-      resolve("pedidos");
+      const data = user === "Ana" ? "pedidos" : undefined;
+      onSuccess?.(data);
+      resolve(data);
     }, 1000)
   );
 }
 function getPrefs(user, onSuccess, onError) {
   return new Promise((resolve) =>
     setTimeout(() => {
-      onSuccess?.("modoOscuro");
-      resolve("modoOscuro");
+      const data = user === "Ana" ? "modoOscuro" : undefined;
+      onSuccess?.(data);
+      resolve(data);
     }, 1000)
   );
 }

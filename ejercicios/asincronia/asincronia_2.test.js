@@ -16,16 +16,18 @@ function getUser(id, onSuccess, onError) {
 function getOrders(user, onSuccess, onError) {
   return new Promise((resolve) =>
     setTimeout(() => {
-      onSuccess?.("pedidos");
-      resolve("pedidos");
+      const data = user === "Ana" ? "pedidos" : undefined;
+      onSuccess?.(data);
+      resolve(data);
     }, 1000)
   );
 }
 function getPrefs(user, onSuccess, onError) {
   return new Promise((resolve) =>
     setTimeout(() => {
-      onSuccess?.("modoOscuro");
-      resolve("modoOscuro");
+      const data = user === "Ana" ? "modoOscuro" : undefined;
+      onSuccess?.(data);
+      resolve(data);
     }, 1000)
   );
 }
@@ -63,7 +65,9 @@ describe("Ejercicio 2: La versión más rápida", () => {
 
   it("debería pintar 'Ana pedidos modoOscuro' en el mínimo tiempo posible", async () => {
     cargarDatos();
-    await vi.advanceTimersByTimeAsync(2000);
+    await vi.advanceTimersByTimeAsync(1999);
+    expect(console.log).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
     expect(console.log).toHaveBeenCalledWith("Ana", "pedidos", "modoOscuro");
   });
 });
